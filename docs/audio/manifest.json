@@ -1,0 +1,102 @@
+[
+  {
+    "id": "bb-fifth",
+    "filename": "bb-fifth.wav",
+    "url": "audio/bb-fifth.wav",
+    "label": "実音 B（基音＋純正完全5度）",
+    "short_label": "実音 B（5度）",
+    "tuning_note": "A=442Hz基準 / B2 + F3（3:2）",
+    "a4_hz": 442.0,
+    "duration_seconds": 8.0,
+    "voices": [
+      {
+        "name": "B2",
+        "freq_hz": 117.07
+      },
+      {
+        "name": "F3 (3:2)",
+        "freq_hz": 175.61
+      },
+      {
+        "name": "B3 (2:1)",
+        "freq_hz": 234.14
+      }
+    ]
+  },
+  {
+    "id": "bb-major-triad",
+    "filename": "bb-major-triad.wav",
+    "url": "audio/bb-major-triad.wav",
+    "label": "実音 B（純正長三和音）",
+    "short_label": "実音 B（長三和音）",
+    "tuning_note": "A=442Hz基準 / B2 + D3（5:4）+ F3（3:2）",
+    "a4_hz": 442.0,
+    "duration_seconds": 8.0,
+    "voices": [
+      {
+        "name": "B2",
+        "freq_hz": 117.07
+      },
+      {
+        "name": "D3 (5:4)",
+        "freq_hz": 146.34
+      },
+      {
+        "name": "F3 (3:2)",
+        "freq_hz": 175.61
+      },
+      {
+        "name": "B3 (2:1)",
+        "freq_hz": 234.14
+      }
+    ]
+  },
+  {
+    "id": "f-fifth",
+    "filename": "f-fifth.wav",
+    "url": "audio/f-fifth.wav",
+    "label": "実音 F（基音＋純正完全5度）",
+    "short_label": "実音 F（5度）",
+    "tuning_note": "A=442Hz基準 / F3 + C4（3:2）",
+    "a4_hz": 442.0,
+    "duration_seconds": 8.0,
+    "voices": [
+      {
+        "name": "F3",
+        "freq_hz": 175.41
+      },
+      {
+        "name": "C4 (3:2)",
+        "freq_hz": 263.11
+      },
+      {
+        "name": "F2 (1:2)",
+        "freq_hz": 87.7
+      }
+    ]
+  },
+  {
+    "id": "eb-fifth",
+    "filename": "eb-fifth.wav",
+    "url": "audio/eb-fifth.wav",
+    "label": "実音 Es（基音＋純正完全5度）",
+    "short_label": "実音 Es（5度）",
+    "tuning_note": "A=442Hz基準 / Es3 + B3（3:2）",
+    "a4_hz": 442.0,
+    "duration_seconds": 8.0,
+    "voices": [
+      {
+        "name": "Es3",
+        "freq_hz": 156.27
+      },
+      {
+        "name": "B3 (3:2)",
+        "freq_hz": 234.41
+      },
+      {
+        "name": "Es2 (1:2)",
+        "freq_hz": 78.14
+      }
+    ]
+  }
+]

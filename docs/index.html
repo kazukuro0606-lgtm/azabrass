@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <title>あざぶらす</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-kicker" id="school-unit">吹奏楽部 / 金管セクション</span>
+        <h1 class="brand-title" id="service-name">あざぶらす</h1>
+      </div>
+      <div class="header-controls">
+        <span class="tuning-badge" aria-label="基準ピッチ">A=442Hz 純正律</span>
+        <label class="sr-only" for="prescription-select">ヒントを選択</label>
+        <select id="prescription-select" class="rx-select" aria-label="ヒントを選択"></select>
+      </div>
+    </div>
+  </header>
+
+  <div class="priority-banner" role="note">
+    <div class="priority-inner">
+      <span class="priority-tag">おねがい</span>
+      <p id="guidance-priority-text">
+        レッスンや合奏で先生に言われたことがあれば、そちらを優先してください！
+      </p>
+    </div>
+  </div>
+
+  <!-- Above-the-Fold Primary Entrance: Top Intro + Direct Letter Form CTA -->
+  <section class="top-entrance" aria-label="あざぶらすのご案内とお便りフォーム">
+    <div class="card hero-entrance-card">
+      <p class="verbatim-text top-intro-text" id="top-intro-text">あざぶらすです。こちらは相談をもとに、ヒントや考え方を作成しておく場所です。
+悩みをたくさん送ってもらえればその分、研究のしがいがあるのでぜひ！
+日常のことでもかまいません。人生についてのことでも！！</p>
+
+      <div class="letter-cta-band" aria-labelledby="hero-letter-heading">
+        <div class="letter-cta-copy">
+          <div class="letter-cta-title-row">
+            <h2 class="letter-cta-heading" id="hero-letter-heading">あざぶらす　お便りフォーム</h2>
+            <span class="badge-cta">個別でも、名前なしのヒントでもOK</span>
+          </div>
+          <p class="verbatim-text letter-prompt-text" id="letter-prompt-text">演奏、音楽だけでなく、小さな悩みや人生相談もお待ちしております。</p>
+        </div>
+
+        <div class="letter-cta-action">
+          <div id="eval-form-action">
+            <a
+              class="form-link-btn"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfmMogsQyHyzM82Y31AnWdRpaRfeMmceagOqs9HOtv7B0nSGQ/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              あざぶらす　お便りフォームを開く ↗
+            </a>
+          </div>
+          <button
+            type="button"
+            class="detail-toggle-btn detail-toggle-inline"
+            id="form-schema-toggle-btn"
+            aria-expanded="false"
+            aria-controls="form-schema-drawer"
+          >
+            <span>どんなことを聞かれるか見てみる</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer" id="form-schema-drawer" hidden>
+        <ul class="schema-list" id="form-schema-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace" id="app-main">
+    <!-- Left Column: Hints Warehouse (Simple First + Expandable Details) -->
+    <section class="rx-column" aria-label="ヒント（大切なこと）">
+      <article class="card hints-hero-card">
+        <div class="section-header-block">
+          <span class="section-kicker">ヒント（大切なこと）</span>
+          <p class="verbatim-text hints-intro-text" id="hints-intro-text">同じ注意を繰り返さないように前に進むためのポイントをまとめていく。</p>
+        </div>
+
+        <div class="meta-chips">
+          <span class="chip chip-navy" id="rx-week">読み込み中...</span>
+          <span class="chip chip-brass" id="rx-duration">目安 --分</span>
+          <span class="chip chip-subtle" id="rx-fatigue-chip">バテ注意度 -/-</span>
+          <span class="chip chip-good" id="checklist-count">試した 0 / 0</span>
+        </div>
+
+        <h2 class="rx-title" id="rx-title">ヒントを読み込んでいます...</h2>
+
+        <div class="hero-actions">
+          <button
+            type="button"
+            class="detail-toggle-btn"
+            id="sources-toggle-btn"
+            aria-expanded="false"
+            aria-controls="sources-drawer"
+          >
+            <span>もとにした本や曲を見る</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <a
+            id="notion-external-link"
+            class="external-link-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          ></a>
+          <button type="button" class="text-btn" id="reset-checklist-btn">チェックをはずす</button>
+        </div>
+
+        <!-- Collapsed by default: Primary Sources & Context -->
+        <div class="drawer" id="sources-drawer" hidden>
+          <p class="drawer-meta" id="rx-section"></p>
+          <p class="drawer-summary" id="rx-summary"></p>
+          <div class="drawer-subhead">
+            <span>もとにした本や曲</span>
+            <span class="badge-muted">番号だけのせています</span>
+          </div>
+          <ul class="sources-list" id="primary-sources-list"></ul>
+        </div>
+      </article>
+
+      <section class="todo-section" aria-labelledby="todo-heading">
+        <div class="section-heading-row">
+          <h3 class="section-heading" id="todo-heading">試してみるポイント</h3>
+          <span class="section-hint">くわしいやり方は「コツを見る」から</span>
+        </div>
+        <div class="steps-container" id="steps-container" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- Right Column (Sticky on iPad Landscape): Sound Toolbox + Fatigue Guide + Condition Memo -->
+    <aside class="side-column" aria-label="純正律ドローン・バテ防止・調子メモ">
+      <!-- Sound Toolbox: Just Intonation Drone -->
+      <section class="card drone-card" aria-labelledby="drone-heading">
+        <div class="card-header-row">
+          <h3 class="card-title" id="drone-heading">純正律ドローン（音の道具箱）</h3>
+          <span class="drone-status" id="drone-status">停止中</span>
+        </div>
+
+        <p class="verbatim-text drone-intro-text" id="drone-intro-text">純正律というのはハーモニーを作ったり、旋律に色を出すために非常に重要です。
+いい音程で吹けるように基準となる音をここに置いておくので一緒にハモってあげてください。</p>
+
+        <button type="button" class="play-btn" id="drone-toggle-btn" aria-pressed="false">
+          <span class="play-icon" id="drone-play-icon" aria-hidden="true">▶</span>
+          <span id="drone-toggle-label">基準の音を鳴らす</span>
+        </button>
+
+        <p class="drone-tuning-note" id="drone-tuning-note">A=442Hz 純正律・シームレスループ</p>
+
+        <div class="drone-tracks" id="drone-tracks" role="radiogroup" aria-label="ドローン音源の選択"></div>
+
+        <div class="volume-row">
+          <label for="drone-volume" class="volume-label">音量</label>
+          <input
+            type="range"
+            id="drone-volume"
+            class="volume-slider"
+            min="0"
+            max="100"
+            value="65"
+            aria-label="ドローン音量"
+          >
+          <span class="volume-value" id="drone-volume-value">65%</span>
+        </div>
+        <p class="safari-tip">音が出ないときは、iPadの消音モードと音量を見てみてください！</p>
+      </section>
+
+      <!-- Compact Fatigue Prevention -->
+      <section class="card fatigue-card" aria-labelledby="fatigue-heading">
+        <div class="card-header-row">
+          <h3 class="card-title" id="fatigue-heading">バテ防止の目安</h3>
+          <span class="badge-warn">無理しない</span>
+        </div>
+        <p class="fatigue-quick" id="fatigue-quick-rule"></p>
+        <button
+          type="button"
+          class="detail-toggle-btn detail-toggle-sm"
+          id="fatigue-toggle-btn"
+          aria-expanded="false"
+          aria-controls="fatigue-drawer"
+        >
+          <span>もうすこしくわしく</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="drawer drawer-warn" id="fatigue-drawer" hidden>
+          <p class="fatigue-lead" id="fatigue-note"></p>
+          <ul class="fatigue-list" id="fatigue-rules-list"></ul>
+        </div>
+      </section>
+
+      <!-- Compact Condition Memo (Syncs with Form Prefill) -->
+      <section class="card condition-card" aria-labelledby="condition-heading">
+        <div class="card-header-row">
+          <h3 class="card-title" id="condition-heading">いまの疲れ具合メモ</h3>
+          <span class="badge-muted">このiPadに保存</span>
+        </div>
+        <div class="lip-fatigue-block">
+          <span class="lip-fatigue-label">1：元気！ 〜 5：へとへと…</span>
+          <div class="scale-row" id="lip-fatigue-scale" role="radiogroup" aria-label="いまの調子・疲れ具合1から5"></div>
+        </div>
+        <div class="eval-feedback" id="eval-feedback" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      あざぶらす（吹奏楽部 金管セクション） /
+      個人名・譜面スキャン画像は掲載していません / 検索エンジン非掲載（noindex）
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
