@@ -590,8 +590,8 @@
 
     try {
       const [rxRes, audioRes] = await Promise.all([
-        fetch("data/prescriptions.json"),
-        fetch("audio/manifest.json"),
+        fetch("data/prescriptions.json", { cache: "no-cache" }),
+        fetch("audio/manifest.json", { cache: "no-cache" }),
       ]);
       if (!rxRes.ok || !audioRes.ok) {
         throw new Error("データの読み込みに失敗しました");
