@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Export Azabrass (あざぶらす) hint/menu JSON files from content/prescriptions/*.json into:
+Export Azabrass (吹奏楽研究) hint/menu JSON files from content/prescriptions/*.json into:
   1. docs/data/prescriptions.json        (Web app data bundle)
   2. notion/exported/<id>.md             (Notion page import Markdown)
   3. notion/exported/prescriptions-db.csv (Notion Database import CSV)
@@ -29,7 +29,7 @@ def load_prescriptions(source_dir: pathlib.Path) -> list[dict[str, Any]]:
 
 def render_notion_markdown(rx: dict[str, Any]) -> str:
     """Render a single Azabrass hint entry into clean Notion-importable Markdown."""
-    service_name = rx.get("service_name", "あざぶらす")
+    service_name = rx.get("service_name", "吹奏楽研究")
     copy = rx.get("copy", {})
     fb = rx.get("feedback_form", {})
     gf = fb.get("google_form", {})
@@ -99,7 +99,7 @@ def render_notion_markdown(rx: dict[str, Any]) -> str:
         lines.append(f"  - 目的: {src['purpose']}")
     lines.append("")
 
-    lines.append(f"## {fb.get('form_title', 'あざぶらす　お便りフォーム')}（7項目）")
+    lines.append(f"## {fb.get('form_title', 'お便りフォーム')}（7項目）")
     if copy.get("letter_prompt"):
         lines.append(f"> {copy['letter_prompt']}")
         lines.append("")
@@ -150,7 +150,7 @@ def write_notion_csv(prescriptions: list[dict[str, Any]], csv_path: pathlib.Path
             )
             writer.writerow(
                 {
-                    "サービス名": rx.get("service_name", "あざぶらす"),
+                    "サービス名": rx.get("service_name", "吹奏楽研究"),
                     "タイトル": rx.get("title", ""),
                     "ヒントID": rx.get("id", ""),
                     "ラベル": rx.get("week_label", ""),
@@ -184,7 +184,7 @@ def main() -> None:
     bundle_path = docs_data_dir / "prescriptions.json"
     bundle = {
         "schema_version": 3,
-        "service_name": "あざぶらす",
+        "service_name": "吹奏楽研究",
         "count": len(prescriptions),
         "prescriptions": prescriptions,
     }

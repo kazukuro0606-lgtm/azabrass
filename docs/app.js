@@ -336,7 +336,7 @@
 
   function renderPrescription(rx) {
     currentRx = rx;
-    const serviceName = rx.service_name || "あざぶらす";
+    const serviceName = rx.service_name || "吹奏楽研究";
     const copy = rx.copy || {};
 
     document.title = `${serviceName}`;
@@ -551,7 +551,7 @@
       const { url, isPrefilled } = buildFormUrl(rx, condVal);
       const btnLabel = isPrefilled
         ? "お便りフォームを開く（疲れ具合入り） ↗"
-        : "あざぶらす　お便りフォームを開く ↗";
+        : "お便りフォームを開く ↗";
       actionEl.innerHTML = `
         <a class="form-link-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
           ${btnLabel}
