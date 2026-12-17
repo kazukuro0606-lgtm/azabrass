@@ -1,0 +1,214 @@
+{
+  "id": "2026-w02-high-and-low",
+  "service_name": "吹奏楽研究",
+  "week_label": "ヒント #02",
+  "published_date": "2026-12-17",
+  "status": "公開中",
+  "school_unit": "吹奏楽部",
+  "target_section": "金管のみなさん共通",
+  "target_instruments": [
+    "トロンボーン",
+    "トランペット",
+    "ホルン",
+    "ユーフォニアム",
+    "チューバ"
+  ],
+  "copy": {
+    "top_intro": "こちらは相談をもとに、ヒントや考え方を作成しておく場所です。\n悩みをたくさん送ってもらえればその分、研究のしがいがあるのでぜひ！\n日常のことでもかまいません。人生についてのことでも！！",
+    "hints_intro": "同じ注意を繰り返さないように前に進むためのポイントをまとめていく。",
+    "drone_intro": "純正律というのはハーモニーを作ったり、旋律に色を出すために非常に重要です。\nいい音程で吹けるように基準となる音をここに置いておくので一緒にハモってあげてください。",
+    "letter_prompt": "演奏、音楽だけでなく、小さな悩みや人生相談もお待ちしております。\nレッスンの感想や「もっとこうしてほしい！」も大歓迎です。私のレッスンをよくするために使わせてください！"
+  },
+  "title": "高い音も、そのあとの低い音も、楽に響かせたい！",
+  "summary": "高い音を「当てる」より、楽に鳴る真ん中の音の響きをつなげていくヒントです。課題ではないので、気になったときに試してみてください！",
+  "duration_minutes": 8,
+  "fatigue_level": 3,
+  "fatigue_max": 5,
+  "fatigue_quick_rule": "吹いたぶんだけ休む！疲れ切る前に、こまめに口から離そう。",
+  "fatigue_note": "高い音を使うので、くちびるが疲れやすいです。途中でやめて大丈夫です！",
+  "default_drone_id": "bb-fifth",
+  "recommended_drones": [
+    "bb-fifth",
+    "bb-major-triad",
+    "f-fifth",
+    "eb-fifth"
+  ],
+  "guidance_priority_notice": "レッスンや合奏で先生に言われたことがあれば、そちらを優先してください！",
+  "external_links": {
+    "notion_detail_url": "",
+    "notion_detail_label": "もっとくわしく見る"
+  },
+  "fatigue_rules": [
+    {
+      "title": "くちびるが痛いとき",
+      "detail": "その日は無理せず、先生か私に教えてね。"
+    },
+    {
+      "title": "きつくなったら",
+      "detail": "その手前の音まで戻ってOKです。"
+    },
+    {
+      "title": "8分くらいでおしまい",
+      "detail": "「ちょっと物足りない」くらいで終わって大丈夫です！合奏で吹く体力を残しておきましょう。"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "src-porter",
+      "category": "本",
+      "title": "モーリス・M・ポーター著、大室勇一・荒木雄三訳『アンブシュア』",
+      "reference": "全音楽譜出版社、1979年（第9版、2000年）、p.31、p.115、p.117",
+      "purpose": "こまめに休むこと、痛みは休む合図であることの根拠"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "order": 1,
+      "title": "楽に鳴る真ん中の音から",
+      "short_action": "楽に鳴る真ん中の音を mp でのばして、いちばん響くところを聴く。",
+      "duration_minutes": 2
+    },
+    {
+      "id": "step-2",
+      "order": 2,
+      "title": "スラーで少しだけ上へ",
+      "short_action": "その響きのまま、スラーで少しだけ上へ。まずは5度くらいまで。きつくなったら、その手前で戻ってOK。\n聴くポイント：高い音を「当てる」より、真ん中の音の響きが続いているか。",
+      "duration_minutes": 2
+    },
+    {
+      "id": "step-3",
+      "order": 3,
+      "title": "低い音に戻ってくる",
+      "short_action": "上の音から低い音に戻って、ゆっくりのばす。最初と同じ響きかな？",
+      "duration_minutes": 2
+    },
+    {
+      "id": "step-4",
+      "order": 4,
+      "title": "吹いたぶんだけ休む！",
+      "short_action": "疲れ切る前に、こまめに口から離そう。\nくちびるが痛いときは、その日は無理せず、先生か私に教えてね。",
+      "duration_minutes": 2
+    },
+    {
+      "id": "step-5",
+      "order": 5,
+      "title": "それでもきついときは、何がきついのか教えて！",
+      "short_action": "「きつい」にもいろいろあるから、近いものを選んでくれるだけでOK。レッスンで一緒に聴いてみよう。",
+      "choices": [
+        "音が当たらない、ひっくり返る",
+        "息が苦しい、続かない",
+        "くちびるが疲れる、痛い",
+        "出るけど、音が細い・かたい",
+        "そのあとの低い音が鳴りにくい",
+        "うまく言えないけど、なんかきつい"
+      ]
+    }
+  ],
+  "feedback_form": {
+    "form_title": "お便りフォーム",
+    "form_description": "演奏のことでも、部活のことでも、ただの雑談でも大丈夫です！\nひとことだけでもうれしいので、気軽に送ってください！！\n\nいただいたお便りは、私のレッスンをもっとよくするためにも読ませていただきます！\n心配なことがあったときは、先生に相談することもあります。",
+    "prompt": "演奏、音楽だけでなく、小さな悩みや人生相談もお待ちしております。\nレッスンの感想や「もっとこうしてほしい！」も大歓迎です。私のレッスンをよくするために使わせてください！",
+    "schema_fields": [
+      {
+        "key": "category",
+        "label": "なんのお話ですか？（いくつでも！）",
+        "type": "checkbox",
+        "required": true,
+        "options": [
+          "演奏のこと",
+          "レッスンのこと",
+          "部活のこと",
+          "もやもや",
+          "人生相談",
+          "雑談",
+          "その他"
+        ]
+      },
+      {
+        "key": "message",
+        "label": "お便りをどうぞ！（まとまっていなくても大丈夫です！）",
+        "type": "paragraph",
+        "required": true
+      },
+      {
+        "key": "part",
+        "label": "パートを教えてください！",
+        "type": "dropdown",
+        "required": true,
+        "options": [
+          "Tp",
+          "Hr",
+          "Tb",
+          "Euph",
+          "Tuba",
+          "その他・金管全体"
+        ]
+      },
+      {
+        "key": "grade",
+        "label": "学年（書かなくてもOK！）",
+        "type": "dropdown",
+        "required": false,
+        "options": [
+          "1年",
+          "2年",
+          "3年"
+        ]
+      },
+      {
+        "key": "condition_fatigue",
+        "label": "いまの疲れ具合は？（書かなくてもOK！）",
+        "type": "radio",
+        "required": false,
+        "options": [
+          "1（元気！）",
+          "2",
+          "3（ふつう）",
+          "4",
+          "5（へとへと…）"
+        ]
+      },
+      {
+        "key": "share_scope",
+        "label": "このお便り、どうしましょう？",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "個別にお返事がほしい",
+          "名前を出さずにみんなのヒントにしてOK",
+          "どちらもOK！",
+          "読んでもらえれば大丈夫！"
+        ]
+      },
+      {
+        "key": "reply_email",
+        "label": "お返事がほしい人はメールアドレスを！",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "google_form": {
+      "enabled": true,
+      "form_id": "1fOZdEWI-MXG-9kmBioJq1C8-bYYt3f2weHTQrrLBU2A",
+      "base_url": "https://docs.google.com/forms/d/e/1FAIpQLSfmMogsQyHyzM82Y31AnWdRpaRfeMmceagOqs9HOtv7B0nSGQ/viewform",
+      "entry_ids": {
+        "part": "",
+        "grade": "",
+        "category": "",
+        "message": "",
+        "condition_fatigue": "entry.1290623500",
+        "share_scope": "",
+        "reply_email": ""
+      },
+      "condition_value_map": {
+        "1": "1（元気！）",
+        "2": "2",
+        "3": "3（ふつう）",
+        "4": "4",
+        "5": "5（へとへと…）"
+      },
+      "setup_note": "各 entry.* ID を設定すると事前入力済みリンクへ自動切替されます（未設定の間はそのままお便りフォームへ遷移します）。"
+    }
+  }
+}

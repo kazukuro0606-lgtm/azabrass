@@ -27,6 +27,16 @@ def load_prescriptions(source_dir: pathlib.Path) -> list[dict[str, Any]]:
     return prescriptions
 
 
+def step_meta(step: dict[str, Any]) -> str:
+    """Optional （目安 / ドローン） suffix; hints may omit either one."""
+    parts = []
+    if step.get("duration_minutes"):
+        parts.append(f"目安 {step['duration_minutes']}分")
+    if step.get("drone_id"):
+        parts.append(f"ドローン: `{step['drone_id']}`")
+    return f"（{' / '.join(parts)}）" if parts else ""
+
+
 def render_notion_markdown(rx: dict[str, Any]) -> str:
     """Render a single Azabrass hint entry into clean Notion-importable Markdown."""
     service_name = rx.get("service_name", "吹奏楽研究")
@@ -72,13 +82,18 @@ def render_notion_markdown(rx: dict[str, Any]) -> str:
     lines.append("## ヒントのステップ（シンプル一覧）")
     for step in rx.get("steps", []):
         lines.append(
-            f"{step['order']}. **{step['title']}**（目安 {step['duration_minutes']}分 / ドローン: `{step['drone_id']}`）"
+            f"{step['order']}. **{step['title']}**{step_meta(step)}"
         )
-        lines.append(f"   - {step.get('short_action', '')}")
+        for line in step.get("short_action", "").splitlines():
+            lines.append(f"   - {line}")
+        for choice in step.get("choices", []):
+            lines.append(f"     - {choice}")
     lines.append("")
     lines.append("## 詳細・コツ（折りたたみ参照用）")
     lines.append("")
     for step in rx.get("steps", []):
+        if not step.get("goal"):
+            continue
         lines.append(f"### ステップ{step['order']}：{step['title']}（目安 {step['duration_minutes']}分）")
         lines.append(f"- **使用ドローン**: `{step['drone_id']}`")
         lines.append(f"- **ゴール**: {step['goal']}")

@@ -1033,3 +1033,19 @@ body {
   font-size: 0.78rem;
   color: var(--ink-muted);
 }
+
+/* ヒント内の選択肢リスト・改行・非表示 */
+.step-short-action {
+  white-space: pre-line;
+}
+
+.step-choices {
+  margin: 8px 0 0;
+  padding-left: 1.4em;
+  line-height: 1.8;
+}
+
+.step-action-row[hidden],
+.detail-toggle-btn[hidden] {
+  display: none;
+}

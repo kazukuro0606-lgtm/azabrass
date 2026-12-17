@@ -399,10 +399,16 @@
     const stepsEl = document.getElementById("steps-container");
     stepsEl.innerHTML = "";
     const stepState = getStepState(rx.id);
+    document.getElementById("steps-help").hidden = !(rx.steps || []).some((s) => s.goal);
 
     for (const step of rx.steps || []) {
       const isDone = Boolean(stepState[step.id]);
-      const track = player?.getTrack(step.drone_id);
+      const track = step.drone_id ? player?.getTrack(step.drone_id) : null;
+      // コツが書かれていないステップでは「コツを見る」を出さない
+      const hasDetails = Boolean(step.goal || step.listen_for || step.instructions?.length);
+      const choicesHtml = (step.choices || [])
+        .map((line) => `<li>${escapeHtml(line)}</li>`)
+        .join("");
       const card = document.createElement("article");
       card.className = "step-card" + (isDone ? " step-done" : "");
 
@@ -420,10 +426,15 @@
           <div class="step-body">
             <div class="step-top-line">
               <h4 class="step-title">${escapeHtml(String(step.order))}. ${escapeHtml(step.title)}</h4>
-              <span class="step-duration">目安 ${escapeHtml(String(step.duration_minutes))}分</span>
+              ${
+                step.duration_minutes
+                  ? `<span class="step-duration">目安 ${escapeHtml(String(step.duration_minutes))}分</span>`
+                  : ""
+              }
             </div>
             <p class="step-short-action">${escapeHtml(step.short_action || step.goal || "")}</p>
-            <div class="step-action-row">
+            ${choicesHtml ? `<ul class="step-choices">${choicesHtml}</ul>` : ""}
+            <div class="step-action-row"${track || hasDetails ? "" : " hidden"}>
               ${
                 track
                   ? `<button type="button" class="step-drone-btn" data-drone-id="${escapeHtml(track.id)}">
@@ -434,6 +445,7 @@
               <button
                 type="button"
                 class="detail-toggle-btn"
+                ${hasDetails ? "" : "hidden"}
                 aria-expanded="false"
                 aria-controls="${escapeHtml(detailId)}"
               >
